@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ficha Técnica Pro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="pdfArea">
+  <h1>Estandar de receta</h1>
+
+  <div class="card">
+
+    <!-- DATOS GENERALES DE LA RECETA -->
+    <h2>Información General</h2>
+    <label>Nombre de la Receta:</label>
+    <input type="text" id="nombreReceta" placeholder="Ej: Pasta Especiada y Larga" style="font-size: 1.1em; font-weight: bold;">
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 15px 0;">
+      <div>
+        <label>Tipo de Receta:</label>
+        <input type="text" id="tipoReceta" value="">
+      </div>
+      <div>
+        <label>Clasificación:</label>
+        <input type="text" id="clasificacion" value="">
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+      <div>
+        <label>Rendimiento (gramos totales):</label>
+        <input type="number" id="rendimiento" value="">
+      </div>
+      <div>
+        <label>Tamaño de Porción (g):</label>
+        <input type="number" id="tamanoPorcion" value="">
+      </div>
+      <div>
+        <label>Número de Porciones:</label>
+        <input type="number" id="numPorciones" value="" readonly>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+      <div>
+        <label>Tiempo de Preparación:</label>
+        <input type="text" id="tiempoPrep" value="">
+      </div>
+      <div>
+        <label>Tiempo de Cocción:</label>
+        <input type="text" id="tiempoCoccion" value="">
+      </div>
+    </div>
+
+    <!-- INGREDIENTES -->
+    <hr>
+    <h2>Ingredientes</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Ingrediente</th>
+          <th>Bruto (g/ml)</th>
+          <th>Neto (g/ml)</th>
+          <th>Costo Unitario</th>
+          <th>Importe</th>
+        </tr>
+      </thead>
+      <tbody id="tablaIngredientes"></tbody>
+    </table>
+    <button onclick="agregarFila()">+ Agregar Ingrediente</button>
+
+    <h3>Total Insumos: $ <span id="totalInsumos">0.00</span></h3>
+
+    <!-- GASTOS OPERATIVOS -->
+    <hr>
+    <h2>Gastos de Operación Mensual</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Descripción</th>
+          <th>Costo Mensual</th>
+        </tr>
+      </thead>
+      <tbody id="tablaGastos"></tbody>
+    </table>
+    <button onclick="agregarGasto()">+ Agregar Gasto</button>
+
+    <h3>Total Gastos Mensuales: $ <span id="totalGastos">0.00</span></h3>
+
+    <!-- CÁLCULO DE COSTO OPERATIVO -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0;">
+      <div>
+        <label>Días trabajados al mes:</label>
+        <input type="number" id="dias" value="30">
+      </div>
+      <div>
+        <label>Platillos por día (promedio):</label>
+        <input type="number" id="platillos" value="1">
+      </div>
+    </div>
+
+    <h3>Costo Diario de Operación: $ <span id="costoDiario">0.00</span></h3>
+    <h3>Costo Operativo por Platillo: $ <span id="costoOperacion">0.00</span></h3>
+
+    <hr>
+
+    <!-- PRECIO DE VENTA -->
+    <h2>Precio de Venta</h2>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+      <div>
+        <label>% Servicio:</label>
+        <input type="number" id="servicio" value="15">
+      </div>
+      <div>
+        <label>% Ganancia:</label>
+        <input type="number" id="ganancia" value="30">
+      </div>
+      <div>
+        <label>% IVA:</label>
+        <input type="number" id="iva" value="8">
+      </div>
+    </div>
+
+    <h3>Costo Total de Elaboración: $ <span id="costoTotal">0.00</span></h3>
+    <h3><strong>Precio Final de Venta:</strong> $ <span id="precioFinal">0.00</span></h3>
+
+  </div>
+</div>
+
+<!-- Botón para descargar PDF -->
+<button onclick="descargarPDF()" style="display: block; margin: 20px auto; padding: 12px 30px; font-size: 1.1em;">
+  📄 Descargar PDF
+</button>
+
+<script src="script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>

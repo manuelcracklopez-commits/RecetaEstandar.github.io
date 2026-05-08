@@ -1,0 +1,213 @@
+/* ==================== ESTILOS GENERALES ==================== */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+  margin: 0;
+  padding: 20px;
+  color: #333;
+}
+
+h1 {
+  text-align: center;
+  color: #1e3a8a;
+  margin-bottom: 25px;
+  font-size: 2.3em;
+}
+
+h2 {
+  color: #1e40af;
+  border-bottom: 3px solid #166534;
+  padding-bottom: 10px;
+  margin: 30px 0 15px 0;
+}
+
+h3 {
+  color: #334155;
+  margin: 18px 0 10px 0;
+}
+
+/* ==================== CARD Y PDF AREA ==================== */
+.card, #pdfArea {
+  background: white;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  max-width: 900px;
+  margin: 0 auto 30px auto;
+  border: 1px solid #e2e8f0;
+}
+
+/* ==================== TABLAS ==================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  background: white;
+}
+
+th {
+  background: #166534 !important;
+  color: white !important;
+  padding: 14px 10px !important;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.05em;
+}
+
+td, th {
+  border: 1px solid #cbd5e1;
+  padding: 12px 10px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Estilo específico para la tabla de ingredientes */
+#tablaIngredientes td,
+#tablaGastos td {
+  padding: 10px 8px;
+}
+
+td input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  font-size: 1em;
+  box-sizing: border-box;
+}
+
+td input:focus {
+  outline: none;
+  border-color: #4caf50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.25);
+}
+
+/* Celda de importe destacada */
+.importe {
+  font-weight: bold;
+  color: #166534;
+  background-color: #f0fdf4 !important;
+  font-size: 1.05em;
+}
+
+/* ==================== BOTONES ==================== */
+button {
+  background: #4caf50;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.02em;
+  margin: 12px 5px 12px 0;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: #388e3c;
+  transform: translateY(-2px);
+}
+
+/* Botón grande de PDF */
+button[onclick="descargarPDF()"] {
+  background: #1e40af;
+  padding: 16px 40px;
+  font-size: 1.15em;
+  display: block;
+  margin: 30px auto;
+}
+
+button[onclick="descargarPDF()"]:hover {
+  background: #1e3a8a;
+}
+
+/* ==================== INPUTS Y LABELS ==================== */
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #374151;
+}
+
+input[type="number"], input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  font-size: 1em;
+  box-sizing: border-box;
+}
+
+input[type="number"]:focus, input[type="text"]:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+}
+
+/* ==================== TOTALES DESTACADOS ==================== */
+h3 span {
+  color: #166534;
+  font-weight: bold;
+}
+
+#precioFinal {
+  font-size: 1.6em !important;
+  color: #1e40af;
+  background-color: #dbeafe;
+  padding: 10px 16px;
+  border-radius: 8px;
+  display: inline-block;
+  margin: 10px 0;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  .card, #pdfArea {
+    padding: 20px;
+    margin: 10px;
+  }
+  
+  th, td {
+    padding: 10px 6px;
+    font-size: 0.95em;
+  }
+}
+
+hr {
+  border: none;
+  height: 2px;
+  background: #e2e8f0;
+  margin: 30px 0;
+}
+
+
+/* ==================== BOTONES ELIMINAR ==================== */
+.btn-eliminar {
+  background: #ef4444;
+  color: white;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.btn-eliminar:hover {
+  background: #dc2626;
+  transform: scale(1.1);
+}
+
+.btn-eliminar:active {
+  transform: scale(0.95);
+}
+
+/* Ajuste en las tablas para que quepa la columna de eliminar */
+#tablaIngredientes td:last-child,
+#tablaGastos td:last-child {
+  padding: 8px 4px;
+  width: 60px;
+}
